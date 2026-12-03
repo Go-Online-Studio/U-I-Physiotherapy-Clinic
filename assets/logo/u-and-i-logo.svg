@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" role="img" aria-label="U &amp; I Physiotherapy Clinic">
+  <g fill="none" stroke="#1E2421" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 10v16a10 10 0 0 0 20 0V10"/>
+    <path d="M22 6v36" stroke-dasharray="2 3"/>
+    <circle cx="22" cy="22" r="19"/>
+  </g>
+  <text x="52" y="23" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" letter-spacing="0.06em" fill="#1E2421">U &amp; I</text>
+  <text x="52" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.22em" fill="#4A5550">PHYSIOTHERAPY CLINIC</text>
+</svg>

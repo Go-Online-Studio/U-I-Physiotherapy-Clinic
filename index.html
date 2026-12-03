@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Design Concepts — U &amp; I Physiotherapy Clinic</title>
+  <meta name="description" content="Five independent homepage design concepts prepared for U &amp; I Physiotherapy Clinic, Tarsali, Vadodara.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #1A1D1B;
+      --muted: #5A605B;
+      --line: rgba(26, 29, 27, 0.14);
+      --accent: #27372D;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a, button { font: inherit; color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 52px);
+    }
+    .header {
+      border-bottom: 1px solid var(--line);
+      padding-block: 22px;
+      background: var(--bg);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header img { height: 40px; width: auto; }
+    .header-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .intro {
+      padding-block: clamp(44px, 6vw, 80px) clamp(36px, 4vw, 52px);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+    .intro p.lead {
+      max-width: 64ch;
+      color: var(--muted);
+      margin: 0;
+    }
+    .concepts {
+      padding-block: clamp(40px, 5vw, 72px);
+      display: grid;
+      gap: clamp(40px, 5vw, 68px);
+    }
+    .concept {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      padding-bottom: clamp(40px, 5vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+    .concept-shot {
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .concept-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .concept-shot:hover img { transform: scale(1.015); }
+    .concept-num {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .concept-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+    }
+    .concept-desc {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .swatch-box {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      background: transparent;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-select[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .selection-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      background: var(--ink);
+      color: #fff;
+      padding-block: 16px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      display: none;
+    }
+    .selection-bar.is-visible { display: block; }
+    .selection-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .selection-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-light {
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: transparent;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-light-solid {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+    .footer {
+      padding-block: 36px 56px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    @media (max-width: 960px) {
+      .concept { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <img src="assets/logo/u-and-i-logo.svg" alt="U &amp; I Physiotherapy Clinic" width="200" height="40">
+      <span class="header-meta">Prepared for Dr. Sweta Patel · Tarsali, Vadodara</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">Creative Direction Presentation</p>
+      <h1>Website Design Concepts</h1>
+      <p class="lead">Five independent homepage concepts created specifically for U &amp; I Physiotherapy Clinic using your verified clinic details, qualifications, conditions treated, and genuine Google patient reviews. Open any concept to experience its full responsive desktop and mobile layout, then select your preferred direction below.</p>
+    </section>
+
+    <section class="concepts" aria-label="Five homepage concepts">
+      <article class="concept">
+        <a class="concept-shot" href="theme-01-wellness-editorial.html">
+          <img src="assets/images/previews/theme-01.webp" alt="Preview of Concept 01: The Wellness Editorial" width="1200" height="750">
+        </a>
+        <div>
+          <div class="concept-num">Concept 01</div>
+          <h2 class="concept-title">The Wellness Editorial</h2>
+          <p class="concept-desc">Inspired by architectural and wellness publications. Warm ivory surfaces, muted olive accents, Cormorant Garamond editorial typography, a numbered service index, and oversized patient quotations.</p>
+          <div class="palette">
+            <span class="swatch"><span class="swatch-box" style="background:#F7F4EE"></span>#F7F4EE</span>
+            <span class="swatch"><span class="swatch-box" style="background:#55624D"></span>#55624D</span>
+            <span class="swatch"><span class="swatch-box" style="background:#1E231F"></span>#1E231F</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="theme-01-wellness-editorial.html">View Full Website</a>
+            <button class="btn btn-select" type="button" data-select-concept="Concept 01 — The Wellness Editorial" aria-pressed="false">Select This Design</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <a class="concept-shot" href="theme-02-motion-recovery.html">
+          <img src="assets/images/previews/theme-02.webp" alt="Preview of Concept 02: Motion &amp; Recovery" width="1200" height="750">
+        </a>
+        <div>
+          <div class="concept-num">Concept 02</div>
+          <h2 class="concept-title">Motion &amp; Recovery</h2>
+          <p class="concept-desc">Confident, movement-focused art direction built around a full-bleed dark hero, alternating charcoal and off-white bands, an interactive treatment switcher, and a linear four-step recovery timeline.</p>
+          <div class="palette">
+            <span class="swatch"><span class="swatch-box" style="background:#121413"></span>#121413</span>
+            <span class="swatch"><span class="swatch-box" style="background:#F4F2ED"></span>#F4F2ED</span>
+            <span class="swatch"><span class="swatch-box" style="background:#C5E063"></span>#C5E063</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="theme-02-motion-recovery.html">View Full Website</a>
+            <button class="btn btn-select" type="button" data-select-concept="Concept 02 — Motion &amp; Recovery" aria-pressed="false">Select This Design</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <a class="concept-shot" href="theme-03-clinical-precision.html">
+          <img src="assets/images/previews/theme-03.webp" alt="Preview of Concept 03: Clinical Precision" width="1200" height="750">
+        </a>
+        <div>
+          <div class="concept-num">Concept 03</div>
+          <h2 class="concept-title">Clinical Precision</h2>
+          <p class="concept-desc">Swiss-inspired medical clarity with crisp white and soft grey grids, deep navy structural rules, an interactive anatomical treatment map, and a table-style service directory.</p>
+          <div class="palette">
+            <span class="swatch"><span class="swatch-box" style="background:#FFFFFF"></span>#FFFFFF</span>
+            <span class="swatch"><span class="swatch-box" style="background:#F3F5F7"></span>#F3F5F7</span>
+            <span class="swatch"><span class="swatch-box" style="background:#0F2744"></span>#0F2744</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="theme-03-clinical-precision.html">View Full Website</a>
+            <button class="btn btn-select" type="button" data-select-concept="Concept 03 — Clinical Precision" aria-pressed="false">Select This Design</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <a class="concept-shot" href="theme-04-human-touch.html">
+          <img src="assets/images/previews/theme-04.webp" alt="Preview of Concept 04: The Human Touch" width="1200" height="750">
+        </a>
+        <div>
+          <div class="concept-num">Concept 04</div>
+          <h2 class="concept-title">The Human Touch</h2>
+          <p class="concept-desc">Approachable, personal boutique care in sandstone cream, muted terracotta, and warm brown—featuring overlapping editorial photography, a full-width terracotta practitioner band, and gentle story steps.</p>
+          <div class="palette">
+            <span class="swatch"><span class="swatch-box" style="background:#F5EFE6"></span>#F5EFE6</span>
+            <span class="swatch"><span class="swatch-box" style="background:#B65D41"></span>#B65D41</span>
+            <span class="swatch"><span class="swatch-box" style="background:#2D221C"></span>#2D221C</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="theme-04-human-touch.html">View Full Website</a>
+            <button class="btn btn-select" type="button" data-select-concept="Concept 04 — The Human Touch" aria-pressed="false">Select This Design</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <a class="concept-shot" href="theme-05-restore-studio.html">
+          <img src="assets/images/previews/theme-05.webp" alt="Preview of Concept 05: Restore Studio" width="1200" height="750">
+        </a>
+        <div>
+          <div class="concept-num">Concept 05</div>
+          <h2 class="concept-title">Restore Studio</h2>
+          <p class="concept-desc">Cinematic boutique direction pairing deep forest green, soft ivory, and muted champagne accents with a full-screen hero, dark-to-light transitions, and large typography-led treatment navigation.</p>
+          <div class="palette">
+            <span class="swatch"><span class="swatch-box" style="background:#13261F"></span>#13261F</span>
+            <span class="swatch"><span class="swatch-box" style="background:#F6F3EC"></span>#F6F3EC</span>
+            <span class="swatch"><span class="swatch-box" style="background:#CBB58B"></span>#CBB58B</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="theme-05-restore-studio.html">View Full Website</a>
+            <button class="btn btn-select" type="button" data-select-concept="Concept 05 — Restore Studio" aria-pressed="false">Select This Design</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      U &amp; I Physiotherapy Clinic · Shreenathji Park Society, A-3, Novino Tarsali Rd, Tarsali, Vadodara 390010 · +91 97246 01053
+    </footer>
+  </main>
+
+  <div class="selection-bar" data-selection-bar aria-live="polite">
+    <div class="container selection-inner">
+      <div>
+        <strong data-selected-label>No concept selected</strong>
+        <span style="opacity:0.75; margin-left:8px; font-size:0.85rem;">Ready to confirm direction</span>
+      </div>
+      <div class="selection-actions">
+        <button class="btn-light" type="button" data-copy-btn>Copy Concept Name</button>
+        <a class="btn-light btn-light-solid" data-wa-share href="#" target="_blank" rel="noopener noreferrer">Send Selection via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-select-concept]');
+      const bar = document.querySelector('[data-selection-bar]');
+      const label = document.querySelector('[data-selected-label]');
+      const copyBtn = document.querySelector('[data-copy-btn]');
+      const waLink = document.querySelector('[data-wa-share]');
+      let selected = '';
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selected = btn.getAttribute('data-select-concept') || '';
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.textContent = active ? 'Selected' : 'Select This Design';
+          });
+          if (label) label.textContent = selected;
+          if (waLink) {
+            const msg = `Hello, for U & I Physiotherapy Clinic we would like to proceed with: ${selected}`;
+            waLink.href = `https://wa.me/919724601053?text=${encodeURIComponent(msg)}`;
+          }
+          bar?.classList.add('is-visible');
+        });
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!selected) return;
+        try {
+          await navigator.clipboard.writeText(selected);
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Concept Name'; }, 1800);
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
